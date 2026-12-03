@@ -5,6 +5,7 @@ import {
   operatorsFor,
   removeFilter,
   summariseFilterValues,
+  typedSuggestions,
   upsertFilter,
   type FilterField,
   type FilterValue,
@@ -60,6 +61,35 @@ describe('operatorsFor', () => {
 
   test('uses the field operators when given', () => {
     expect(operatorsFor(fields[1]).map((o) => o.id)).toEqual(['contains']);
+  });
+});
+
+describe('typedSuggestions', () => {
+  const rents = [
+    { value: '1000', label: '£1,000' },
+    { value: '1500', label: '£1,500' },
+    { value: '2000', label: '£2,000' },
+  ];
+
+  test('offers every suggestion, in order, before anything is typed', () => {
+    expect(typedSuggestions(rents, '')).toEqual({ options: rents, exact: undefined });
+    expect(typedSuggestions(rents, '   ').options).toEqual(rents);
+  });
+
+  test('narrows to suggestions whose label or value holds what is typed, ignoring case', () => {
+    expect(typedSuggestions(rents, '1,5').options).toEqual([rents[1]]);
+    expect(typedSuggestions(rents, '00').options).toEqual(rents);
+    expect(typedSuggestions(rents, '2000').options).toEqual([rents[2]]);
+    expect(typedSuggestions([{ value: '0', label: 'Studio' }], 'stu').options).toHaveLength(1);
+    expect(typedSuggestions(rents, '1800')).toEqual({ options: [], exact: undefined });
+  });
+
+  test('puts a suggestion typed in full first and names it, so Enter picks it', () => {
+    const studio = { value: '0', label: 'Studio' };
+    const beds = [{ value: '10', label: '10' }, { value: '1', label: '1' }, studio];
+    expect(typedSuggestions(beds, '1')).toEqual({ options: [beds[1], beds[0]], exact: beds[1] });
+    expect(typedSuggestions(beds, ' studio ').exact).toBe(studio);
+    expect(typedSuggestions(rents, '£1,500').exact).toBe(rents[1]);
   });
 });
 

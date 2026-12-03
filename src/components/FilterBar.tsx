@@ -30,7 +30,11 @@ export interface FilterOperator {
   multiple?: boolean;
   /** The value is typed rather than picked, e.g. "contains". */
   freeText?: boolean;
-  /** Values for this condition only, overriding the field's, e.g. "within" offering rolling windows. */
+  /**
+   * Values for this condition only, overriding the field's, e.g. "within" offering rolling windows.
+   * On a `freeText` condition they are suggestions: picked in one step, while anything else can
+   * still be typed.
+   */
   options?: FilterOption[];
 }
 
@@ -90,6 +94,24 @@ export function upsertFilter(filters: FilterValue[], filter: FilterValue, index?
 
 export function removeFilter(filters: FilterValue[], index: number): FilterValue[] {
   return filters.filter((_, i) => i !== index);
+}
+
+/**
+ * The suggestions a typed condition shows for `query`: those whose label or value holds it,
+ * ignoring case, with one typed in full first. `exact` is that one, so Enter can pick the
+ * suggestion rather than an identical typed value.
+ */
+export function typedSuggestions(
+  options: FilterOption[],
+  query: string,
+): { options: FilterOption[]; exact: FilterOption | undefined } {
+  const typed = query.trim().toLowerCase();
+  if (!typed) return { options, exact: undefined };
+  const exact = options.find((o) => o.value.toLowerCase() === typed || o.label.toLowerCase() === typed);
+  const matching = options.filter(
+    (o) => o !== exact && (o.label.toLowerCase().includes(typed) || o.value.toLowerCase().includes(typed)),
+  );
+  return { options: exact ? [exact, ...matching] : matching, exact };
 }
 
 type Stage = 'field' | 'operator' | 'value';
@@ -157,18 +179,25 @@ export function FilterBar({
   const mode = useUIVariant();
   const [draft, setDraft] = React.useState<Draft | null>(null);
   const [query, setQuery] = React.useState('');
+  // The list item under the keyboard, so Enter in a typed condition can tell a highlighted
+  // suggestion from the typed value.
+  const [highlighted, setHighlighted] = React.useState('');
 
   const fieldById = React.useMemo(() => new Map(fields.map((f) => [f.id, f])), [fields]);
   const { options, loading } = useOptions(draft?.field, draft?.operator, query, draft?.stage === 'value');
+  const typing = draft?.stage === 'value' && Boolean(draft.operator?.freeText);
+  const suggestions = typedSuggestions(typing ? (draft?.operator?.options ?? []) : [], query);
 
   const go = (next: Draft) => {
     setQuery('');
+    setHighlighted('');
     setDraft(next);
   };
 
   const close = () => {
     setDraft(null);
     setQuery('');
+    setHighlighted('');
   };
 
   const commit = (values: FilterOption[]) => {
@@ -211,7 +240,11 @@ export function FilterBar({
     if (!field) return;
     const operator = operatorsFor(field).find((o) => o.id === filter.operator) ?? operatorsFor(field)[0];
     go({ index, anchor, stage: 'value', field, operator, values: filter.values });
-    if (operator.freeText) setQuery(filter.values[0]?.label ?? '');
+    // A typed value comes back for editing; a picked suggestion leaves the whole list showing.
+    const current = filter.values[0];
+    if (operator.freeText && current && !operator.options?.some((o) => o.value === current.value)) {
+      setQuery(current.label);
+    }
   };
 
   const toggleValue = (option: FilterOption) => {
@@ -287,7 +320,13 @@ export function FilterBar({
           {draft ? (
             <Command
               className="bg-transparent"
-              shouldFilter={!draft.field?.loadOptions || draft.stage !== 'value' || Boolean(draft.operator?.options)}
+              value={highlighted}
+              onValueChange={setHighlighted}
+              // A typed condition matches its own suggestions, keeping "Use ..." first.
+              shouldFilter={
+                draft.stage !== 'value' ||
+                (!typing && (!draft.field?.loadOptions || Boolean(draft.operator?.options)))
+              }
             >
               {showBack || draft.field ? (
                 <div className="flex items-center gap-1 border-b px-1 py-1 text-xs text-muted-foreground">
@@ -317,15 +356,19 @@ export function FilterBar({
                       ? 'Filter by...'
                       : draft.stage === 'operator'
                         ? 'Choose a condition...'
-                        : draft.operator?.freeText
-                          ? 'Type a value...'
+                        : typing
+                          ? draft.operator?.options?.length
+                            ? 'Pick or type a value...'
+                            : 'Type a value...'
                           : 'Search values...'
                   }
                   onKeyDown={(e) => {
                     if (e.key === 'Backspace' && query === '') back();
-                    if (e.key === 'Enter' && draft.stage === 'value' && draft.operator?.freeText && trimmed) {
+                    if (e.key === 'Enter' && typing && trimmed) {
+                      // A suggestion moved to with the arrow keys is picked by the list itself.
+                      if (suggestions.options.some((o) => o.value === highlighted)) return;
                       e.preventDefault();
-                      commit([{ value: trimmed, label: trimmed }]);
+                      commit([suggestions.exact ?? { value: trimmed, label: trimmed }]);
                     }
                   }}
                 />
@@ -359,15 +402,21 @@ export function FilterBar({
                   </CommandGroup>
                 ) : null}
 
-                {draft.stage === 'value' && draft.operator?.freeText ? (
+                {typing ? (
                   <CommandGroup>
-                    {trimmed ? (
+                    {trimmed && !suggestions.exact ? (
                       <CommandItem value={`__free:${trimmed}`} onSelect={() => commit([{ value: trimmed, label: trimmed }])}>
                         Use "{trimmed}"
                       </CommandItem>
-                    ) : (
+                    ) : null}
+                    {suggestions.options.map((option) => (
+                      <CommandItem key={option.value} value={option.value} onSelect={() => commit([option])}>
+                        <span className="truncate">{option.label}</span>
+                      </CommandItem>
+                    ))}
+                    {!trimmed && !suggestions.options.length ? (
                       <div className="px-2 py-3 text-xs text-muted-foreground">Type, then press Enter.</div>
-                    )}
+                    ) : null}
                   </CommandGroup>
                 ) : null}
 
@@ -411,6 +460,10 @@ export function FilterBar({
                   </>
                 ) : null}
               </CommandList>
+
+              {typing && !trimmed && suggestions.options.length ? (
+                <p className="border-t px-3 py-2 text-xs text-muted-foreground">Or type any value, then press Enter.</p>
+              ) : null}
 
               {draft.stage === 'value' && draft.operator?.multiple && !draft.operator.freeText ? (
                 <div className="flex items-center justify-between gap-2 border-t p-1.5">
