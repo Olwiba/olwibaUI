@@ -54,6 +54,17 @@
 
 
 
+
+## 0.2.74
+
+### Added
+
+- Filter bar now suggests values for typed conditions.
+
+### Fixed
+
+- Fixed TypeScript type errors so the package passes type checking again.
+
 ## 0.2.73
 
 No user-facing changes.
