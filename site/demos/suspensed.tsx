@@ -17,7 +17,7 @@ export default function SuspensedDemo() {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <Suspensed key={key} fallback={<Spinner size="sm" />}>
+      <Suspensed key={key} fallback={<Spinner className="size-4" />}>
         <DelayedContent />
       </Suspensed>
       <button

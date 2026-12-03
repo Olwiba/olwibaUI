@@ -12,7 +12,6 @@ export function getRouter() {
   return createRouter({
     routeTree,
     defaultPreload: 'intent',
-    defaultStaleReloadMode: 'blocking',
     scrollRestoration: false,
     defaultErrorComponent: RootErrorFallback,
   });

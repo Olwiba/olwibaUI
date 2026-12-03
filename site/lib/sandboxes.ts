@@ -7,6 +7,7 @@ import {
 const uiSandboxes: Record<string, SandboxDefinition> = {
   'app-shell': {
     id: 'app-shell',
+    title: 'App shell',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/app-shell')),
     files: [
@@ -46,6 +47,7 @@ export default function AppLayout({ children }) {
   },
   'auth-section': {
     id: 'auth-section',
+    title: 'Auth section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/auth-section')),
     files: [
@@ -90,6 +92,7 @@ export default function SignInPage() {
   },
   'document-sidebar-block': {
     id: 'document-sidebar-block',
+    title: 'Document sidebar block',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/document-sidebar-block')),
     files: [
@@ -117,6 +120,7 @@ export default function Example() {
   },
   'login-block': {
     id: 'login-block',
+    title: 'Login block',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/login-block')),
     files: [
@@ -144,6 +148,7 @@ export default function Example() {
   },
   'marketing-page': {
     id: 'marketing-page',
+    title: 'Marketing page',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/marketing-page')),
     files: [
@@ -181,6 +186,7 @@ export default function MarketingPage() {
   },
   'billing-page': {
     id: 'billing-page',
+    title: 'Billing page',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/billing-page')),
     files: [
@@ -204,6 +210,7 @@ export default function BillingPage() {
   },
   'sign-in-page': {
     id: 'sign-in-page',
+    title: 'Sign in page',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/sign-in-page')),
     files: [
@@ -226,6 +233,7 @@ export default function SignInPage() {
   },
   'app-ui-page': {
     id: 'app-ui-page',
+    title: 'App ui page',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/app-ui-page')),
     files: [
@@ -246,6 +254,7 @@ export default function DashboardPage() {
 
   'hero-section': {
     id: 'hero-section',
+    title: 'Hero section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/hero-section')),
     files: [
@@ -263,6 +272,7 @@ export default function Page() {
   },
   'navbar': {
     id: 'navbar',
+    title: 'Navbar',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/navbar')),
     files: [
@@ -285,6 +295,7 @@ export default function Layout({ children }) {
   },
   'features-section': {
     id: 'features-section',
+    title: 'Features section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/features-section')),
     files: [
@@ -302,6 +313,7 @@ export default function Page() {
   },
   'stats-section': {
     id: 'stats-section',
+    title: 'Stats section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/stats-section')),
     files: [
@@ -319,6 +331,7 @@ export default function Page() {
   },
   'faq-section': {
     id: 'faq-section',
+    title: 'Faq section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/faq-section')),
     files: [
@@ -336,6 +349,7 @@ export default function Page() {
   },
   'pricing-section': {
     id: 'pricing-section',
+    title: 'Pricing section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/pricing-section')),
     files: [
@@ -353,6 +367,7 @@ export default function Page() {
   },
   'testimonials-section': {
     id: 'testimonials-section',
+    title: 'Testimonials section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/testimonials-section')),
     files: [
@@ -370,6 +385,7 @@ export default function Page() {
   },
   'team-section': {
     id: 'team-section',
+    title: 'Team section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/team-section')),
     files: [
@@ -387,6 +403,7 @@ export default function Page() {
   },
   'cta-section': {
     id: 'cta-section',
+    title: 'Cta section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/cta-section')),
     files: [
@@ -404,6 +421,7 @@ export default function Page() {
   },
   'newsletter-section': {
     id: 'newsletter-section',
+    title: 'Newsletter section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/newsletter-section')),
     files: [
@@ -421,6 +439,7 @@ export default function Page() {
   },
   'footer': {
     id: 'footer',
+    title: 'Footer',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/footer')),
     files: [
@@ -455,6 +474,7 @@ export default function Layout({ children }) {
   },
   'steps-section': {
     id: 'steps-section',
+    title: 'Steps section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/steps-section')),
     files: [
@@ -489,6 +509,7 @@ export default function Page() {
   },
   'contact-section': {
     id: 'contact-section',
+    title: 'Contact section',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/contact-section')),
     files: [
@@ -509,6 +530,7 @@ export default function ContactPage() {
 
   'dock': {
     id: 'dock',
+    title: 'Dock',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/dock')),
     files: [{ path: 'components/Dock.tsx', language: 'tsx', code: `import { Dock } from "@olwiba/ui";
@@ -528,6 +550,7 @@ export default function Example() {
 
   'spotlight': {
     id: 'spotlight',
+    title: 'Spotlight',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/spotlight')),
     files: [{ path: 'components/SpotlightDemo.tsx', language: 'tsx', code: `import { Spotlight } from "@olwiba/ui";
@@ -556,6 +579,7 @@ export default function Example() {
 
   'confirm-dialog': {
     id: 'confirm-dialog',
+    title: 'Confirm dialog',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/confirm-dialog')),
     files: [{ path: 'components/ConfirmDemo.tsx', language: 'tsx', code: `import { ConfirmDialog, useConfirm } from "@olwiba/ui";
@@ -591,6 +615,7 @@ export default function Example() {
 
   'context-menu': {
     id: 'context-menu',
+    title: 'Context menu',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/context-menu')),
     files: [{ path: 'components/ContextMenuDemo.tsx', language: 'tsx', code: `import { ContextMenu } from "@olwiba/ui";
@@ -615,6 +640,7 @@ export default function Example() {
 
   'glass-card': {
     id: 'glass-card',
+    title: 'Glass card',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/glass-card')),
     files: [{ path: 'components/GlassCardDemo.tsx', language: 'tsx', code: `import { GlassCard } from "@olwiba/ui";
@@ -634,6 +660,7 @@ export default function Example() {
 
   'feature-card': {
     id: 'feature-card',
+    title: 'Feature card',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/feature-card')),
     files: [{ path: 'components/FeatureCardDemo.tsx', language: 'tsx', code: `import { FeatureCard } from "@olwiba/ui";
@@ -654,6 +681,7 @@ export default function Example() {
 
   'stat-card': {
     id: 'stat-card',
+    title: 'Stat card',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/stat-card')),
     files: [{ path: 'components/StatCardDemo.tsx', language: 'tsx', code: `import { StatCard } from "@olwiba/ui";
@@ -672,6 +700,7 @@ export default function Example() {
 
   'testimonial-card': {
     id: 'testimonial-card',
+    title: 'Testimonial card',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/testimonial-card')),
     files: [{ path: 'components/TestimonialCardDemo.tsx', language: 'tsx', code: `import { TestimonialCard } from "@olwiba/ui";
@@ -693,6 +722,7 @@ export default function Example() {
 
   'pricing-card': {
     id: 'pricing-card',
+    title: 'Pricing card',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/pricing-card')),
     files: [{ path: 'components/PricingCardDemo.tsx', language: 'tsx', code: `import { PricingCard } from "@olwiba/ui";
@@ -723,6 +753,7 @@ export default function Example() {
 
   'image-card': {
     id: 'image-card',
+    title: 'Image card',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/image-card')),
     files: [{ path: 'components/ImageCardDemo.tsx', language: 'tsx', code: `import { ImageCard } from "@olwiba/ui";
@@ -746,6 +777,7 @@ export default function Example() {
 
   'animated-swap': {
     id: 'animated-swap',
+    title: 'Animated swap',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/animated-swap')),
     files: [{ path: 'components/AnimatedSwapDemo.tsx', language: 'tsx', code: `import { useState } from "react";
@@ -771,6 +803,7 @@ export default function Example() {
 
   'count-up': {
     id: 'count-up',
+    title: 'Count up',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/count-up')),
     files: [{ path: 'components/CountUpDemo.tsx', language: 'tsx', code: `import { CountUp } from "@olwiba/ui";
@@ -794,6 +827,7 @@ export default function Example() {
 
   'fade-in': {
     id: 'fade-in',
+    title: 'Fade in',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/fade-in')),
     files: [{ path: 'components/FadeInDemo.tsx', language: 'tsx', code: `import { FadeIn } from "@olwiba/ui";
@@ -813,6 +847,7 @@ export default function Example() {
 
   'stagger-children': {
     id: 'stagger-children',
+    title: 'Stagger children',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/stagger-children')),
     files: [{ path: 'components/StaggerDemo.tsx', language: 'tsx', code: `import { StaggerChildren } from "@olwiba/ui";
@@ -833,6 +868,7 @@ export default function Example() {
 
   'page-transition': {
     id: 'page-transition',
+    title: 'Page transition',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/page-transition')),
     files: [{ path: 'routes/page.tsx', language: 'tsx', code: `import { PageTransition } from "@olwiba/ui";
@@ -854,6 +890,7 @@ export default function Page() {
 
   'use-copy-to-clipboard': {
     id: 'use-copy-to-clipboard',
+    title: 'Use copy to clipboard',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/use-copy-to-clipboard')),
     files: [{ path: 'components/CopyButton.tsx', language: 'tsx', code: `import { useCopyToClipboard } from "@olwiba/ui";
@@ -875,6 +912,7 @@ export function CopyButton({ text }: { text: string }) {
 
   'use-debounce': {
     id: 'use-debounce',
+    title: 'Use debounce',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/use-debounce')),
     files: [{ path: 'components/SearchInput.tsx', language: 'tsx', code: `import { useDebounce } from "@olwiba/ui";
@@ -895,6 +933,7 @@ export function SearchInput() {
 
   'use-intersection-observer': {
     id: 'use-intersection-observer',
+    title: 'Use intersection observer',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/use-intersection-observer')),
     files: [{ path: 'components/LazySection.tsx', language: 'tsx', code: `import { useIntersectionObserver } from "@olwiba/ui";
@@ -913,6 +952,7 @@ export function LazySection() {
 
   'use-local-storage': {
     id: 'use-local-storage',
+    title: 'Use local storage',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/use-local-storage')),
     files: [{ path: 'components/ThemePicker.tsx', language: 'tsx', code: `import { useLocalStorage } from "@olwiba/ui";
@@ -931,6 +971,7 @@ export function ThemePicker() {
 
   'use-media-query': {
     id: 'use-media-query',
+    title: 'Use media query',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/use-media-query')),
     files: [{ path: 'components/ResponsiveLayout.tsx', language: 'tsx', code: `import { useMediaQuery } from "@olwiba/ui";
@@ -951,6 +992,7 @@ export function ResponsiveLayout() {
 
   'use-pagination': {
     id: 'use-pagination',
+    title: 'Use pagination',
     defaultViewport: 'desktop',
     preview: React.lazy(() => import('~/demos/use-pagination')),
     files: [{ path: 'components/PaginatedList.tsx', language: 'tsx', code: `import { usePagination } from "@olwiba/ui";
